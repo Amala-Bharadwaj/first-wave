@@ -1,0 +1,12 @@
+[
+ ["Hilo, Hawaii", 19.73, -155.06], ["Honolulu, Hawaii", 21.29, -157.87], ["Midway Atoll", 28.21, -177.38],
+ ["Crescent City, California", 41.74, -124.21], ["Los Angeles, California", 33.71, -118.27], ["San Francisco, California", 37.80, -122.52],
+ ["Westport, Washington", 46.90, -124.14], ["Tofino, British Columbia", 49.15, -125.92], ["Sitka, Alaska", 57.05, -135.36],
+ ["Kodiak, Alaska", 57.79, -152.39], ["Petropavlovsk-Kamchatsky, Russia", 52.98, 158.70], ["Kushiro, Japan", 42.97, 144.39],
+ ["Sendai coast, Japan", 38.26, 141.05], ["Choshi, Japan", 35.73, 140.87], ["Guam", 13.44, 144.64],
+ ["Suva, Fiji", -18.15, 178.42], ["Apia, Samoa", -13.82, -171.76], ["Pago Pago, American Samoa", -14.28, -170.69],
+ ["Papeete, Tahiti", -17.53, -149.58], ["Easter Island", -27.15, -109.44], ["Gisborne, New Zealand", -38.68, 178.03],
+ ["Sydney, Australia", -33.85, 151.29], ["Acapulco, Mexico", 16.84, -99.90], ["Galapagos Islands", -0.75, -90.31],
+ ["Callao, Peru", -12.05, -77.16], ["Valparaiso, Chile", -33.02, -71.64], ["Coquimbo, Chile", -29.95, -71.35],
+ ["Talcahuano, Chile", -36.71, -73.12]
+]

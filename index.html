@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Wave: tsunami arrival times checked against DART buoys</title>
+<meta name="description" content="Pick an earthquake and see when the first tsunami wave reaches every buoy and coast, solved from real seafloor depth and checked against deep-ocean buoy records.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M2 26C10 26 11 10 20 10S30 26 38 26%22 fill=%22none%22 stroke=%22%23ff4f1f%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 40 20"><path d="M1 14 C8 14 9 4 16 4 S24 14 31 14 S37 9 39 9" /></svg></span>
+    <div>
+      <h1>First Wave</h1>
+      <p class="sub">Tsunami arrival times from seafloor depth, checked against the ocean's own buoys</p>
+    </div>
+  </div>
+  <nav class="events" aria-label="Earthquakes">
+    <button data-event="kamchatka2025" class="chip">Kamchatka 2025</button>
+    <button data-event="tohoku2011" class="chip">Tohoku 2011</button>
+    <button data-event="maule2010" class="chip">Maule 2010</button>
+    <button data-event="illapel2015" class="chip">Illapel 2015</button>
+    <span class="or">or click the ocean</span>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="chart" aria-label="Arrival time map">
+    <div class="mapwrap" id="mapwrap">
+      <canvas id="map"></canvas>
+      <svg id="overlay" preserveAspectRatio="none"></svg>
+      <div class="status" id="status">Loading seafloor depth...</div>
+      <div class="hover" id="hover" hidden></div>
+    </div>
+    <div class="timeline">
+      <button id="play" class="play" aria-label="Play">
+        <svg viewBox="0 0 20 20" class="i-play"><path d="M5 3 L17 10 L5 17 Z"/></svg>
+        <svg viewBox="0 0 20 20" class="i-pause"><path d="M5 3h3v14H5zM12 3h3v14h-3z"/></svg>
+      </button>
+      <div class="clock"><span class="tplus" id="tplus">T + 0 h 00 min</span><span class="utc" id="utc"></span></div>
+      <input type="range" id="scrub" min="0" max="1440" step="1" value="0" aria-label="Minutes after the earthquake">
+      <div class="legend">
+        <span><i class="sw front"></i>wave front now</span>
+        <span><i class="sw band"></i>reached: red early, pale late, a line every hour</span>
+        <span><i class="sw buoy"></i>DART buoy</span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="eventcard" id="eventcard"></div>
+    <div class="model" role="radiogroup" aria-label="Source model">
+      <span class="label">Where the wave starts</span>
+      <label><input type="radio" name="src" value="fault" checked> USGS fault model</label>
+      <label><input type="radio" name="src" value="epicenter"> Epicenter only</label>
+      <label class="check"><input type="checkbox" id="elastic"> Elastic Earth correction (1 percent slower)</label>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="buoys" aria-selected="true">Buoys</button>
+      <button role="tab" data-tab="coasts" aria-selected="false">Coasts</button>
+      <button role="tab" data-tab="accuracy" aria-selected="false">Accuracy</button>
+    </div>
+    <div class="tabbody" id="tab-buoys"></div>
+    <div class="tabbody" id="tab-coasts" hidden></div>
+    <div class="tabbody" id="tab-accuracy" hidden></div>
+  </aside>
+</main>
+<footer class="foot">Seafloor depth: NOAA ETOPO1. Buoy records: NOAA NDBC DART. Earthquakes and fault models: USGS. <a href="https://github.com/Amala-Bharadwaj/first-wave">Source and method</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

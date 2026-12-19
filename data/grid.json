@@ -1,0 +1,10 @@
+{
+ "lat0": -80.0,
+ "lon0": 0.0,
+ "dlat": 0.16666666666666666,
+ "dlon": 0.16666666666666666,
+ "nlat": 961,
+ "nlon": 2160,
+ "source": "NOAA ETOPO1 via ERDDAP etopo360, every 10th 1-arcminute sample",
+ "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo360.html"
+}

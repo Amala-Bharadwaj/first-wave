@@ -1,0 +1,8 @@
+raw/
+node_modules/
+EXPLAIN.tmp.md
+QUESTIONS.md
+video/
+gallery/*.tmp.png
+gallery/
+tools/shots.mjs

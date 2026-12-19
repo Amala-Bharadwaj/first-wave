@@ -1,0 +1,97 @@
+{
+ "depth_m": 4000,
+ "speed_ms": 198.09088823063013,
+ "note": "Uniform 4000 m ocean on the same 1/6 degree grid. Exact answer is great-circle distance divided by sqrt(g h). Cells within 1000 km of the source and cells whose great-circle path leaves the grid (above 78 degrees latitude) are excluded. Every second cell sampled.",
+ "runs": [
+  {
+   "secondOrder": false,
+   "src": {
+    "lat": 0,
+    "lon": 180
+   },
+   "ms": 1509,
+   "cells": 461683,
+   "medianRelPct": 0.18571640073343934,
+   "p95RelPct": 0.5180965827109657,
+   "maxRelPct": 1.58923671676669,
+   "medianAbsMin": 1.5782916451992302,
+   "p95AbsMin": 2.394587438713764,
+   "maxAbsMin": 2.458248855549755
+  },
+  {
+   "secondOrder": false,
+   "src": {
+    "lat": 45,
+    "lon": 200
+   },
+   "ms": 1562,
+   "cells": 449585,
+   "medianRelPct": 0.15478114003901564,
+   "p95RelPct": 0.5139688273293181,
+   "maxRelPct": 1.4885169435131491,
+   "medianAbsMin": 1.326136351011519,
+   "p95AbsMin": 2.0202542929182528,
+   "maxAbsMin": 2.106662863383099
+  },
+  {
+   "secondOrder": false,
+   "src": {
+    "lat": -30,
+    "lon": 290
+   },
+   "ms": 2071,
+   "cells": 457335,
+   "medianRelPct": 0.17312683905906795,
+   "p95RelPct": 0.5152569153913048,
+   "maxRelPct": 1.5618727975257403,
+   "medianAbsMin": 1.450061116534683,
+   "p95AbsMin": 2.2483125357631555,
+   "maxAbsMin": 2.3617754415965466
+  },
+  {
+   "secondOrder": true,
+   "src": {
+    "lat": 0,
+    "lon": 180
+   },
+   "ms": 1893,
+   "cells": 461683,
+   "medianRelPct": 0.028459963626187735,
+   "p95RelPct": 0.10343945883159002,
+   "maxRelPct": 0.5283468406017362,
+   "medianAbsMin": 0.24432179956323427,
+   "p95AbsMin": 0.46516356069660103,
+   "maxAbsMin": 0.6985789146007543
+  },
+  {
+   "secondOrder": true,
+   "src": {
+    "lat": 45,
+    "lon": 200
+   },
+   "ms": 1679,
+   "cells": 449585,
+   "medianRelPct": 0.029136191295677304,
+   "p95RelPct": 0.11539471996828252,
+   "maxRelPct": 0.49049869971609805,
+   "medianAbsMin": 0.27356848228009767,
+   "p95AbsMin": 0.4188793742381677,
+   "maxAbsMin": 0.6159811842163132
+  },
+  {
+   "secondOrder": true,
+   "src": {
+    "lat": -30,
+    "lon": 290
+   },
+   "ms": 1832,
+   "cells": 457335,
+   "medianRelPct": 0.029560614398783155,
+   "p95RelPct": 0.10516028903945518,
+   "maxRelPct": 0.5051384455618609,
+   "medianAbsMin": 0.25658649720038135,
+   "p95AbsMin": 0.4349698050338096,
+   "maxAbsMin": 0.651780145157924
+  }
+ ]
+}

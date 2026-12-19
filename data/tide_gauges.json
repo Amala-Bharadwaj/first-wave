@@ -1,0 +1,20 @@
+[
+ {
+  "id": "1612340",
+  "name": "Honolulu, Hawaii",
+  "lat": 21.3033,
+  "lon": -157.8645,
+  "arrival_min": 364.1333333333333,
+  "noise_cm": 0.76,
+  "method": "1-minute water level minus a 31-minute running mean; first sample above 5 times the pre-arrival noise, walked back to where it began"
+ },
+ {
+  "id": "1617760",
+  "name": "Hilo, Hawaii",
+  "lat": 19.7303,
+  "lon": -155.0558,
+  "arrival_min": 387.1333333333333,
+  "noise_cm": 1.19,
+  "method": "1-minute water level minus a 31-minute running mean; first sample above 5 times the pre-arrival noise, walked back to where it began"
+ }
+]

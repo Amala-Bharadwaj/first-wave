@@ -36,7 +36,7 @@ const fmtShort = m => { if (!isFinite(m)) return "none"; const r = Math.round(m)
 const factor = () => state.elastic ? 1.01 : 1;
 
 async function load() {
-  const [meta, buf, obs, val, ffm, places, analytic] = await Promise.all([
+  const [meta, buf, obs, val, ffm, places, analytic, gauges] = await Promise.all([
     fetch("data/grid.json").then(r => r.json()),
     fetch("data/etopo_6min_int16.bin").then(r => r.arrayBuffer()),
     fetch("data/observations.json").then(r => r.json()),
@@ -44,8 +44,9 @@ async function load() {
     fetch("data/finite_faults.json").then(r => r.json()),
     fetch("data/places.json").then(r => r.json()),
     fetch("data/analytic.json").then(r => r.json()),
+    fetch("data/tide_gauges.json").then(r => r.json()),
   ]);
-  Object.assign(state, { meta, obs, val, ffm, places, analytic });
+  Object.assign(state, { meta, obs, val, ffm, places, analytic, gauges });
   state.alt = new Int16Array(buf);
   state.grid = makeGrid(state.alt, meta);
   worker.postMessage({ type: "init", alt: buf.slice(0), meta });
@@ -260,17 +261,29 @@ function traceHTML(s) {
   </svg></div>`;
 }
 
+function offshore(lat, lon, maxR = 12) {
+  const g = state.grid, T = state.minutes;
+  const i0c = Math.round((lat - g.lat0) / g.dlat), j0c = Math.round((lon360(lon) - g.lon0) / g.dlon);
+  let best = Infinity, bd = Infinity;
+  for (let di = -maxR; di <= maxR; di++) for (let dj = -maxR; dj <= maxR; dj++) {
+    const i = i0c + di, j = (j0c + dj + g.nlon) % g.nlon;
+    if (i < 0 || i >= g.nlat) continue;
+    const t = T[i * g.nlon + j];
+    if (!isFinite(t)) continue;
+    const [la, lo] = latlonOf(g, i, j), d = greatCircle(lat, lon360(lon), la, lo);
+    if (d < bd) { bd = d; best = t; }
+  }
+  return factor() * best;
+}
+
 function renderCoasts() {
   const el = $("#tab-coasts");
   if (!state.minutes) return;
   const origin = state.event ? new Date(state.obs.events[state.event].origin) : null;
-  const rows = state.places.map(([name, lat, lon]) => {
-    const cell = snapToOcean(state.grid, lat, lon360(lon), 12);
-    if (!cell) return null;
-    const m = factor() * state.minutes[cell[0] * state.meta.nlon + cell[1]];
-    return { name, m };
-  }).filter(r => r && isFinite(r.m)).sort((a, b) => a.m - b.m);
-  el.innerHTML = `<p class="note">Arrival at the nearest open-water cell offshore of each place. The last few kilometers over the shelf are finer than this 18 km grid, so treat these as the time the wave reaches the coast's doorstep.</p>
+  const rows = state.places.map(([name, lat, lon]) => ({ name, m: offshore(lat, lon) })).filter(r => isFinite(r.m)).sort((a, b) => a.m - b.m);
+  const check = state.event === "kamchatka2025" ? `<div class="trace"><h3>Checked at two Hawaii tide gauges</h3><p>First rise picked from NOAA's 1-minute water level records, against this model offshore of each gauge.</p>
+    <table><thead><tr><th>Gauge</th><th>Model</th><th>Observed</th><th>Error</th></tr></thead><tbody>${state.gauges.map(g => { const m = offshore(g.lat, g.lon), r = g.arrival_min - m; return `<tr><td class="name">${g.name.split(",")[0]}</td><td>${fmtShort(m)}</td><td>${fmtShort(g.arrival_min)}</td><td><span class="err ${errClass(r)}">${r > 0 ? "+" : ""}${r.toFixed(1)}</span></td></tr>`; }).join("")}</tbody></table></div>` : "";
+  el.innerHTML = check + `<p class="note">Arrival at the nearest open-water cell offshore of each place. The last few kilometers over the shelf are finer than this 18 km grid, so treat these as the time the wave reaches the coast's doorstep.</p>
   <table><thead><tr><th>Place</th><th>After quake</th>${origin ? "<th>UTC</th>" : ""}</tr></thead><tbody>` +
     rows.map(r => `<tr class="row" data-m="${r.m}"><td class="name">${r.name}</td><td>${fmtShort(r.m)}</td>${origin ? `<td>${new Date(origin.getTime() + r.m * 60000).toISOString().slice(5, 16).replace("T", " ")}</td>` : ""}</tr>`).join("") +
     `</tbody></table>`;

@@ -34,6 +34,8 @@ Against the ocean. We downloaded the raw bottom-pressure records of every Pacifi
 
 Bias is observed minus model, so a positive number means the real wave came later. Starting from the whole rupture removes most of the early bias that a single point produces. We also tried a slip cutoff of a quarter and three quarters of the largest slip; the median miss was 11.1 and 8.5 minutes, so the choice of one half is not what drives the result.
 
+For Kamchatka 2025 we also checked two coasts. NOAA's 1-minute water level records show the first rise at the Honolulu tide gauge 6 h 04 min after the earthquake and at Hilo 6 h 27 min after (`tools/tide_gauges.py`). The fault-model arrival at the nearest open-water cell is 6 h 09 min and 6 h 25 min.
+
 ## The real wave is late
 
 With the rupture handled, the real waves still arrive after the model, and the gap grows with travel time. A Theil-Sen fit of the miss against the model travel time gives a slope of 1.5 percent (95 percent range 0.9 to 2.3 percent, `tools/delay.py`). This is a known effect. Tsai, Ampuero, Kanamori and Stevenson (2013, Geophysical Research Letters 40, 492-496) note that comparisons of 2011 tsunami arrival times showed errors around the 1 percent level and trace them to the elasticity of the solid Earth and the compressibility of seawater, which the shallow-water speed ignores. Watada, Kusumoto and Satake (2014, Journal of Geophysical Research) describe the same travel-time delay for distant tsunamis. The page has a switch that slows the model by 1 percent, the literature figure, not a value fitted to our data; with it the median miss drops to 4.9 minutes.

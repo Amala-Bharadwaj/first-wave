@@ -32,7 +32,7 @@ Against the ocean. We downloaded the raw bottom-pressure records of every Pacifi
 | USGS fault model | 8.9 | 48 of 83 | +6.0 |
 | Fault model, 1 percent slower | 4.9 | 53 of 83 | -1.1 |
 
-Bias is observed minus model, so a positive number means the real wave came later. Starting from the whole rupture removes most of the early bias that a single point produces. We also tried a slip cutoff of a quarter and three quarters of the largest slip; the median miss was 11.1 and 8.5 minutes, so the choice of one half is not what drives the result.
+Bias is observed minus model, so a positive number means the real wave came later. Starting from a single point makes the model about 11 minutes late, because the real wave starts along the whole rupture; starting from the fault model removes that. We also tried a slip cutoff of a quarter and three quarters of the largest slip; the median miss was 11.1 and 8.5 minutes, so the choice of one half is not what drives the result.
 
 For Kamchatka 2025 we also checked two coasts. NOAA's 1-minute water level records show the first rise at the Honolulu tide gauge 6 h 04 min after the earthquake and at Hilo 6 h 27 min after (`tools/tide_gauges.py`). The fault-model arrival at the nearest open-water cell is 6 h 09 min and 6 h 25 min.
 
